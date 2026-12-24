@@ -1,741 +1,480 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f9f7f0">
+<meta name="theme-color" content="#071323">
 <title>A Christmas Wish | Samith Maduranga</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
-
 :root {
-  --snow: #fbfaf6;
-  --gold: #c5a15b;
-  --red: #a92f3b;
-  --blue: #a9c9df;
-  --green: #244d3b;
-  --ink: #39453e;
+  --gold:#d5b477;
+  --ivory:#f8f1df;
+  --red:#a62632;
+  --navy:#071323;
 }
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
 body {
-  margin: 0;
-  background: var(--snow);
-  color: var(--ink);
-  font-family: 'Montserrat', sans-serif;
-  overflow-x: hidden;
+  margin:0;
+  background:var(--navy);
+  color:var(--ivory);
+  font-family:Montserrat,sans-serif;
+  overflow-x:hidden;
+}
+section {position:relative;min-height:100vh;overflow:hidden}
+button,input,textarea {font:inherit}
+.gold {color:var(--gold)}
+.small-title {
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:var(--gold);
+  font-size:10px;
+}
+h1,h2,h3,.royal {
+  font-family:"Cormorant Garamond",serif;
+  font-weight:500;
+}
+.fade-in {
+  opacity:0;
+  transform:translateY(24px);
+  animation:appear 2.8s ease forwards;
+}
+.delay-1 {animation-delay:1.2s}
+.delay-2 {animation-delay:2.4s}
+@keyframes appear {
+  to {opacity:1;transform:translateY(0)}
 }
 
-button, input, textarea { font: inherit; }
-
-button { cursor: pointer; }
-
-#snow {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 20;
+/* NAME INTRO */
+#intro {
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+  background:linear-gradient(#06101eeF,#071323f5),
+    url("assets/christmas-forest.jpgchristmas-forest.jpg.PNG") center/cover;
+}
+.intro-card {
+  width:min(100%,390px);
+  padding:38px 25px;
+  text-align:center;
+  border:1px solid #d5b47788;
+  border-radius:24px;
+  background:#ffffff0d;
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  box-shadow:0 20px 70px #0008;
+}
+.intro-card h1 {font-size:39px;margin:15px 0}
+.intro-card p {font-size:12px;line-height:2;color:#e9dfcc}
+.intro-card input {
+  width:100%;
+  padding:15px;
+  margin:18px 0;
+  border:1px solid #d5b47788;
+  border-radius:12px;
+  background:#ffffff12;
+  color:white;
+  outline:none;
+  text-align:center;
+}
+.intro-card input::placeholder {color:#d7d0c4}
+.gold-button {
+  border:1px solid var(--gold);
+  border-radius:30px;
+  padding:14px 27px;
+  color:#17120a;
+  background:linear-gradient(120deg,#b88b45,#f1d9a2,#b88b45);
+  letter-spacing:1px;
+  font-size:11px;
+  cursor:pointer;
 }
 
-.scene {
-  min-height: 100vh;
-  position: relative;
-  overflow: hidden;
+/* CHRISTMAS HERO */
+#christmas {
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
   background:
-    linear-gradient(180deg,
-      rgba(13,38,52,.18),
-      rgba(19,48,51,.18)),
-    linear-gradient(#b7d0dc, #f7f5eb 90%);
+    linear-gradient(180deg,#06101b55,#06101b50 45%,#06101beF),
+    url("assets/christmas-forest.jpgchristmas-forest.jpg.PNG") center/cover;
 }
-
-.forest {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 50% 45%, transparent 5%, rgba(21,54,43,.12) 100%);
-  transform: translate3d(
-    calc(var(--mx, 0) * -1px),
-    calc(var(--my, 0) * -1px), 0);
-  transition: transform .3s ease-out;
+.hero-content {
+  position:relative;
+  z-index:3;
+  padding:40px 22px;
+  max-width:650px;
 }
-
-.tree {
-  position: absolute;
-  bottom: -20px;
-  width: 0;
-  height: 0;
-  border-left: 90px solid transparent;
-  border-right: 90px solid transparent;
-  border-bottom: 250px solid #244c3c;
-  filter: drop-shadow(0 8px 8px #25443855);
+.hero-content h1 {
+  font-size:clamp(48px,12vw,86px);
+  line-height:.95;
+  margin:22px 0;
+  color:#f8e9c9;
+  text-shadow:0 5px 35px #000b;
 }
-
-.tree:before {
-  content: "";
-  position: absolute;
-  left: -70px;
-  top: 85px;
-  border-left: 70px solid transparent;
-  border-right: 70px solid transparent;
-  border-bottom: 190px solid #32634b;
+.hero-content p {
+  max-width:440px;
+  margin:20px auto;
+  font-size:13px;
+  line-height:2.1;
+  color:#eee7dc;
 }
-
-.tree:after {
-  content: "✦  •  ✦";
-  position: absolute;
-  color: #e9c878;
-  left: -35px;
-  top: 80px;
-  font-size: 23px;
-  white-space: nowrap;
-  text-shadow: 0 0 12px #ffe4a0;
+.hero-line {
+  width:75px;
+  height:1px;
+  margin:24px auto;
+  background:var(--gold);
 }
-
-.tree.t1 { left: -45px; transform: scale(.85); }
-.tree.t2 { right: -55px; transform: scale(1.05); }
-.tree.t3 { left: 25%; transform: scale(.55); bottom: -85px; }
-.tree.t4 { right: 22%; transform: scale(.6); bottom: -80px; }
-
-.lights {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 20% 35%, #ffe5a6 0 2px, transparent 4px),
-    radial-gradient(circle at 80% 30%, #ffe5a6 0 2px, transparent 4px),
-    radial-gradient(circle at 60% 60%, #fff0bd 0 2px, transparent 5px);
-  opacity: .8;
-  animation: glow 3s infinite alternate;
+.hero-decor {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:url("assets/foreground-trees.png.PNG") bottom center/100% auto no-repeat;
+  opacity:.8;
 }
-
-@keyframes glow {
-  from { opacity: .4; }
-  to { opacity: 1; }
+.ribbon {
+  position:absolute;
+  width:150px;
+  right:-35px;
+  top:12%;
+  opacity:.65;
+  pointer-events:none;
 }
-
-.hero {
-  position: relative;
-  z-index: 2;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 50px 22px;
-  text-align: center;
-}
-
-.eyebrow {
-  color: #fff5d9;
-  letter-spacing: 5px;
-  font-size: 10px;
-  text-transform: uppercase;
-  text-shadow: 0 2px 8px #254438;
-}
-
-.hero h1 {
-  color: white;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(48px, 11vw, 82px);
-  font-weight: 500;
-  margin: 18px 0 10px;
-  text-shadow: 0 3px 20px #173d36;
-}
-
-.hero p {
-  color: white;
-  font-size: 12px;
-  letter-spacing: 2px;
-  text-shadow: 0 2px 8px #173d36;
-}
-
-.gold-line {
-  width: 100px;
-  height: 1px;
-  background: var(--gold);
-  margin: 20px auto;
-}
-
-.enter-btn, .send-btn {
-  background: var(--red);
-  color: white;
-  border: 1px solid #d5b56d;
-  padding: 14px 26px;
-  border-radius: 3px;
-  letter-spacing: 2px;
-  font-size: 11px;
-  transition: .3s;
-}
-
-.enter-btn:hover, .send-btn:hover {
-  background: #7f202c;
-  transform: translateY(-2px);
-}
-
 .scroll-hint {
-  margin-top: 55px;
-  color: white;
-  font-size: 10px;
-  letter-spacing: 3px;
-  animation: float 2s infinite ease-in-out;
+  position:absolute;
+  bottom:25px;
+  left:0;
+  right:0;
+  font-size:9px;
+  letter-spacing:3px;
+  color:#e6d5b4;
+  animation:softPulse 3s infinite;
+}
+@keyframes softPulse {50%{opacity:.35}}
+
+/* SNOW */
+.snow {
+  position:fixed;
+  inset:0;
+  z-index:5;
+  pointer-events:none;
+  overflow:hidden;
+}
+.flake {
+  position:absolute;
+  top:-15px;
+  color:#fff;
+  opacity:.65;
+  animation:fall linear infinite;
+  text-shadow:0 0 8px #fff;
+}
+@keyframes fall {
+  to {transform:translate3d(25px,110vh,0) rotate(220deg)}
 }
 
-@keyframes float {
-  50% { transform: translateY(8px); }
+/* ROYAL SCROLL */
+#royal-section {
+  min-height:100vh;
+  padding:100px 18px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(180deg,#071323,#14243a 55%,#101c2d);
+}
+.scroll-wrap {
+  position:relative;
+  width:min(100%,520px);
+  text-align:center;
+}
+.scroll-image {
+  width:100%;
+  display:block;
+  filter:drop-shadow(0 18px 35px #0009);
+  transform-origin:top;
+  animation:unroll 4s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes unroll {
+  from {clip-path:inset(0 0 100% 0);transform:scaleY(.85)}
+  to {clip-path:inset(0 0 0 0);transform:scaleY(1)}
+}
+.scroll-message {
+  position:absolute;
+  top:17%;
+  left:13%;
+  width:74%;
+  color:#4a3420;
+  padding:10px;
+}
+.scroll-message h2 {
+  font-size:clamp(30px,8vw,48px);
+  margin:12px 0;
+}
+.scroll-message p {
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(16px,4vw,21px);
+  line-height:1.65;
+}
+.scroll-message .recipient {
+  color:#8e642b;
+  font-size:24px;
+  margin:10px 0;
+}
+.seal {
+  position:absolute;
+  width:75px;
+  bottom:7%;
+  left:calc(50% - 37px);
 }
 
-/* Name popup */
-
-.modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(15,37,33,.75);
-  backdrop-filter: blur(8px);
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.modal-card {
-  width: 100%;
-  max-width: 390px;
-  background: var(--snow);
-  border: 2px solid var(--gold);
-  padding: 35px 25px;
-  text-align: center;
-  box-shadow: 0 15px 50px #0004;
-}
-
-.modal-card h2 {
-  font-family: 'Cormorant Garamond', serif;
-  color: var(--green);
-  font-size: 34px;
-  margin: 0 0 10px;
-}
-
-.modal-card p {
-  color: #777;
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-.modal-card input {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #d5c39d;
-  background: white;
-  margin: 15px 0;
-  outline-color: var(--gold);
-  text-align: center;
-}
-
-/* Royal scroll */
-
-.letter-section {
-  position: relative;
-  padding: 90px 18px;
+/* NEW YEAR */
+#newyear {
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:80px 20px;
   background:
-    linear-gradient(#f9f7f0ee, #f9f7f0ee),
-    repeating-linear-gradient(45deg, #e5d9bd 0 1px, transparent 1px 5px);
+    linear-gradient(180deg,#f4eee0aa,#f7f1e8bb 65%,#dce8f0dd),
+    url("assets/christmas-village.jpg.PNG") center/cover;
+  color:#24344a;
 }
-
-.section-label {
-  text-align: center;
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 4px;
-  margin-bottom: 30px;
+.newyear-content {position:relative;z-index:2}
+.newyear-content h2 {
+  font-size:clamp(65px,19vw,130px);
+  line-height:.9;
+  margin:25px 0;
+  color:#a77c39;
+  text-shadow:0 5px 20px #fff9;
 }
-
-.royal-scroll {
-  max-width: 540px;
-  margin: auto;
-  position: relative;
-  perspective: 1000px;
-  opacity: 0;
-  transform: translateY(35px);
-  transition: opacity 1s, transform 1s;
+.newyear-content p {
+  max-width:420px;
+  line-height:2;
+  font-size:13px;
+  margin:20px auto;
 }
-
-.royal-scroll.visible {
-  opacity: 1;
-  transform: translateY(0);
+.fireworks {
+  position:absolute;
+  width:100%;
+  height:100%;
+  inset:0;
+  object-fit:cover;
+  opacity:.45;
+  mix-blend-mode:multiply;
+  pointer-events:none;
 }
+.newyear-content .small-title {color:#96713c}
 
-.roller {
-  height: 27px;
-  border-radius: 18px;
-  background: linear-gradient(
-    90deg, #79552d, #e5c47e, #a4773c, #f5dfa4, #79552d);
-  border: 2px solid #c5a15b;
-  position: relative;
-  z-index: 3;
-  box-shadow: 0 5px 10px #59452244;
-}
-
-.paper {
+/* WISH GLASS */
+#wish {
+  min-height:100svh;
+  padding:100px 20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
   background:
-    repeating-linear-gradient(
-      0deg, transparent 0 30px, #d9c69b16 31px),
-    #f5ecd7;
-  border-left: 3px solid #c7a45e;
-  border-right: 3px solid #c7a45e;
-  padding: 0 25px;
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 2s ease, padding 1.8s ease;
-  text-align: center;
-  box-shadow: inset 0 0 25px #b89a6030;
+    linear-gradient(#071323bb,#071323e8),
+    url("assets/wish-background.PNG") center/cover;
 }
-
-.royal-scroll.open .paper {
-  max-height: 850px;
-  padding: 45px 25px;
+.glass-card {
+  position:relative;
+  width:min(100%,520px);
+  padding:38px 24px;
+  border-radius:28px;
+  border:1px solid #e5c98c88;
+  background:linear-gradient(135deg,#ffffff20,#ffffff08);
+  backdrop-filter:blur(25px);
+  -webkit-backdrop-filter:blur(25px);
+  box-shadow:0 25px 80px #0007,inset 0 1px #ffffff30;
+  text-align:center;
 }
-
-.paper h2 {
-  color: #a47c39;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 34px;
-  font-weight: 500;
+.glass-card h2 {
+  font-size:42px;
+  margin:15px 0;
+  color:#f5dfb6;
 }
-
-.paper .recipient {
-  color: #9b2937;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 30px;
-  margin: 20px 0;
+.glass-card p {
+  color:#e4dfd6;
+  font-size:12px;
+  line-height:2;
 }
-
-.paper p {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 20px;
-  line-height: 1.9;
-  color: #66543b;
+.glass-card input,.glass-card textarea {
+  display:block;
+  width:100%;
+  margin:13px 0;
+  padding:15px;
+  border-radius:12px;
+  border:1px solid #e5c98c55;
+  background:#06132377;
+  color:white;
+  outline:none;
 }
-
-.paper .signature {
-  color: #9c2937;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 27px;
-  margin-top: 25px;
+.glass-card textarea {min-height:115px;resize:vertical}
+.glass-card input::placeholder,.glass-card textarea::placeholder {
+  color:#c9c4bc;
 }
-
-.scroll-instruction {
-  text-align: center;
-  color: #9b7b45;
-  font-size: 10px;
-  letter-spacing: 2px;
-  margin-top: 20px;
-}
-
-/* New year */
-
-.new-year {
-  position: relative;
-  overflow: hidden;
-  text-align: center;
-  padding: 100px 20px;
-  background: linear-gradient(145deg, #183b35, #102c37, #244b3b);
-  color: white;
-}
-
-.new-year h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 36px;
-  font-weight: 400;
-}
-
-.year {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(80px, 22vw, 145px);
-  line-height: 1;
-  color: #e9ca82;
-  text-shadow: 0 0 35px #f2d48b77;
-  animation: yearGlow 3s infinite alternate;
-}
-
-@keyframes yearGlow {
-  to { text-shadow: 0 0 55px #ffe4a5; }
-}
-
-.new-year p {
-  font-size: 13px;
-  line-height: 2;
-  color: #e9e5d7;
-}
-
-/* Wish form */
-
-.wish-section {
-  padding: 80px 20px;
-  background: #f9f7f0;
-}
-
-.wish-card {
-  max-width: 480px;
-  margin: auto;
-  border: 1px solid var(--gold);
-  padding: 30px 22px;
-  position: relative;
-  background: #fffdf7;
-  box-shadow: 0 10px 35px #78603a13;
-}
-
-.wish-card h2 {
-  font-family: 'Cormorant Garamond', serif;
-  text-align: center;
-  font-size: 35px;
-  color: var(--green);
-  font-weight: 500;
-}
-
-.wish-card .intro {
-  text-align: center;
-  color: #777;
-  font-size: 12px;
-  line-height: 1.8;
-  margin-bottom: 30px;
-}
-
-.wish-card label {
-  display: block;
-  font-size: 11px;
-  margin: 17px 0 7px;
-  color: #76623e;
-  letter-spacing: 1px;
-}
-
-.wish-card input, .wish-card textarea {
-  width: 100%;
-  border: 1px solid #d8c8a7;
-  padding: 13px;
-  background: #fff;
-  outline-color: var(--gold);
-  color: var(--ink);
-  border-radius: 2px;
-}
-
-.wish-card textarea {
-  min-height: 120px;
-  resize: vertical;
-}
-
-.wish-card .send-btn {
-  width: 100%;
-  margin-top: 22px;
-}
-
+.glass-card button {margin-top:12px}
 footer {
-  text-align: center;
-  padding: 30px 15px;
-  background: #193a32;
-  color: #f3e4bd;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 19px;
+  padding:25px 10px;
+  text-align:center;
+  color:#b9aa8e;
+  font-size:9px;
+  letter-spacing:2px;
+  background:#071323;
 }
-
-footer small {
-  display: block;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 9px;
-  letter-spacing: 2px;
-  margin-top: 10px;
-  color: #d3c7aa;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *:before, *:after {
-    animation-duration: .01ms !important;
-    scroll-behavior: auto !important;
-  }
+@media(max-width:400px) {
+  .scroll-message {top:15%}
+  .scroll-message p {line-height:1.45}
+  .glass-card {padding:30px 19px}
 }
 </style>
 </head>
 
 <body>
 
-<canvas id="snow"></canvas>
-
-<!-- NAME POPUP -->
-<div class="modal" id="nameModal">
-  <div class="modal-card">
-    <div style="font-size:35px">🎄</div>
-    <h2>A Magical Christmas</h2>
-    <p>A little surprise awaits you.<br>May I know your name?</p>
-    <input id="visitorName" type="text"
-      placeholder="Enter your name" maxlength="40">
-    <button class="enter-btn" onclick="startExperience()">
-      LET'S BEGIN ✨
-    </button>
-    <p>With love, Samith Maduranga</p>
+<div id="intro">
+  <div class="intro-card">
+    <div class="small-title">A royal Christmas greeting</div>
+    <h1 class="royal gold">A Magical<br>Christmas</h1>
+    <p>A little moment of magic, made especially for you.</p>
+    <input id="visitorName" type="text" placeholder="Enter your name" autocomplete="name">
+    <button class="gold-button" onclick="beginExperience()">OPEN YOUR GREETING</button>
   </div>
 </div>
 
-<!-- CHRISTMAS WORLD -->
-<section class="scene">
-  <div class="forest" id="forest">
-    <div class="tree t1"></div>
-    <div class="tree t2"></div>
-    <div class="tree t3"></div>
-    <div class="tree t4"></div>
-  </div>
-  <div class="lights"></div>
+<div class="snow" id="snow"></div>
 
-  <div class="hero">
-    <div class="eyebrow">A Season of Love & Wonder</div>
-    <h1>Merry Christmas</h1>
-    <div class="gold-line"></div>
-    <p>A MAGICAL CHRISTMAS & NEW YEAR EXPERIENCE</p>
-    <div style="font-size:40px;margin-top:20px">❄️ 🎄 ✨</div>
-    <div class="scroll-hint">SCROLL TO EXPLORE ↓</div>
+<section id="christmas">
+  <div class="hero-decor"></div>
+  <img class="ribbon" src="assets/red-ribbons.png.PNG" alt="">
+  <div class="hero-content">
+    <div class="small-title fade-in">A season of love & wonder</div>
+    <h1 class="fade-in delay-1">Merry<br><span class="gold">Christmas</span></h1>
+    <div class="hero-line fade-in delay-2"></div>
+    <p class="fade-in delay-2">
+      May the magic of Christmas fill your heart with peace,
+      your home with happiness, and your days with beautiful memories.
+    </p>
+    <p class="gold fade-in delay-2" id="welcomeName"></p>
   </div>
+  <div class="scroll-hint">SCROLL TO DISCOVER THE MAGIC ↓</div>
 </section>
 
-<!-- ROYAL LETTER -->
-<section class="letter-section" id="letter">
-  <div class="section-label">✦ A MESSAGE FROM THE HEART ✦</div>
-
-  <div class="royal-scroll" id="royalScroll">
-    <div class="roller"></div>
-
-    <div class="paper">
-      <div style="color:#b08a45;font-size:24px">❧ ✦ ❧</div>
-      <h2>A Royal Christmas Wish</h2>
-      <div class="gold-line"></div>
-
-      <div class="recipient">
-        Dear <span id="recipientName">Friend</span>,
-      </div>
-
+<section id="royal-section">
+  <div class="scroll-wrap">
+    <img class="scroll-image" src="assets/royal-scroll.png.PNG" alt="Royal Christmas parchment">
+    <div class="scroll-message">
+      <div class="small-title">A personal message</div>
+      <h2>Dear <span id="scrollName">Friend</span>,</h2>
       <p>
-        May the magic of Christmas fill your home
-        with love, peace and happiness.
+        May this beautiful season bring you endless blessings,
+        gentle moments, warm memories and a heart full of joy.
       </p>
-
       <p>
-        May every moment bring beautiful memories,
-        every day bring new hope, and every heart
-        be filled with kindness and joy.
+        May love surround you, hope guide you, and happiness
+        find its way into every day.
       </p>
-
-      <p>
-        May you and your family be blessed with
-        health, happiness and endless love.
-      </p>
-
-      <p>
-        Wishing you a wonderful Christmas and
-        a beautiful New Year 2027.
-      </p>
-
-      <div class="gold-line"></div>
-      <div class="signature">With Warmest Wishes,</div>
-      <h2 style="margin:5px 0">Samith Maduranga</h2>
-      <div style="color:#a47c39;letter-spacing:3px;font-size:10px">
-        CHRISTMAS & NEW YEAR 2027
-      </div>
-      <div style="font-size:25px;margin-top:20px">❄️ 🎄 ❤️</div>
+      <p class="recipient">With warm wishes</p>
+      <p><strong>Samith Maduranga</strong></p>
     </div>
-
-    <div class="roller"></div>
-  </div>
-
-  <div class="scroll-instruction">
-    ✦ A LITTLE WISH FROM MY HEART TO YOURS ✦
+    <img class="seal" src="assets/wax-seal.png.PNG" alt="">
   </div>
 </section>
 
-<!-- NEW YEAR -->
-<section class="new-year">
-  <div style="font-size:30px">✨ 🎆 ✨</div>
-  <h2>Welcome to a Beautiful New Beginning</h2>
-  <div class="year">2027</div>
-  <div class="gold-line"></div>
-  <p>
-    May the New Year bring new dreams,<br>
-    new opportunities and countless reasons to smile.<br>
-    May happiness find you and your family<br>
-    wherever life takes you.
-  </p>
-  <div style="font-size:30px;margin-top:25px">🥂 ✨</div>
+<section id="newyear">
+  <img class="fireworks" src="assets/golden-fireworks.jp.PNG" alt="">
+  <div class="newyear-content">
+    <div class="small-title">A new chapter begins</div>
+    <h2>2027</h2>
+    <div class="hero-line"></div>
+    <h2 style="font-size:clamp(35px,9vw,55px);color:#465c76">Happy New Year</h2>
+    <p>
+      May the year ahead open doors to new opportunities,
+      beautiful adventures, good health and unforgettable moments.
+      Wishing you a wonderful year filled with light and love.
+    </p>
+    <p class="small-title">With love · Samith Maduranga</p>
+  </div>
 </section>
 
-<!-- SEND A WISH -->
-<section class="wish-section">
-  <div class="wish-card">
-    <div style="text-align:center;color:#b18b48">✦ ❄ ✦</div>
+<section id="wish">
+  <div class="glass-card">
+    <div class="small-title">A little note from you</div>
     <h2>Send a Wish</h2>
-    <p class="intro">
-      Your wishes would mean a lot to me.<br>
-      Leave me a little message this Christmas.
+    <p>
+      Your kind words would make this season even more special.
+      Leave a little Christmas or New Year wish for me.
     </p>
-
     <form id="wishForm">
-      <label for="senderName">YOUR NAME</label>
-      <input id="senderName" type="text"
-        placeholder="Enter your name" required maxlength="60">
-
-      <label for="senderEmail">YOUR EMAIL ADDRESS</label>
-      <input id="senderEmail" type="email"
-        placeholder="Enter your email" required>
-
-      <label for="senderMessage">YOUR CHRISTMAS WISH</label>
-      <textarea id="senderMessage"
-        placeholder="Write your wishes here..."
-        required maxlength="2000"></textarea>
-
-      <button class="send-btn" type="submit">
-        SEND MY WISH 💌
-      </button>
+      <input id="senderName" type="text" placeholder="Your name" required>
+      <input id="senderEmail" type="email" placeholder="Your email (optional)">
+      <textarea id="wishMessage" placeholder="Write your beautiful wish..." required></textarea>
+      <button class="gold-button" type="submit">SEND YOUR WISH ✨</button>
     </form>
-
-    <p style="text-align:center;font-size:10px;color:#9a855e;margin-top:20px">
-      Made with love by Samith Maduranga ❤️
-    </p>
   </div>
 </section>
 
 <footer>
-  Merry Christmas & Happy New Year 2027
-  <small>SAMITH MADURANGA · WITH LOVE</small>
+  MADE WITH LOVE · SAMITH MADURANGA · CHRISTMAS & NEW YEAR 2027
 </footer>
 
 <script>
-// NAME PERSONALIZATION
-function startExperience() {
-  const input = document.getElementById('visitorName');
-  const name = input.value.trim();
-
+function beginExperience() {
+  const name = document.getElementById("visitorName").value.trim();
   if (!name) {
-    input.focus();
-    input.placeholder = "Please enter your name";
+    document.getElementById("visitorName").focus();
     return;
   }
-
-  document.getElementById('recipientName').textContent = name;
-  document.getElementById('senderName').value = name;
-
-  document.getElementById('nameModal').style.display = 'none';
-
-  document.getElementById('royalScroll').classList.add('visible');
-
+  document.getElementById("welcomeName").textContent = "A special greeting for " + name;
+  document.getElementById("scrollName").textContent = name;
+  document.getElementById("intro").style.opacity = "0";
+  document.getElementById("intro").style.transition = "opacity 2s ease";
   setTimeout(() => {
-    document.getElementById('royalScroll').classList.add('open');
-  }, 700);
+    document.getElementById("intro").style.display = "none";
+    window.scrollTo({top:0,behavior:"smooth"});
+  }, 2000);
 }
 
-document.getElementById('visitorName')
-  .addEventListener('keydown', e => {
-    if (e.key === 'Enter') startExperience();
-  });
-
-// SCROLL REVEAL
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
-  });
-}, { threshold: 0.15 });
-
-document.querySelectorAll('.royal-scroll')
-  .forEach(el => observer.observe(el));
-
-// GYROSCOPE / DEVICE ORIENTATION
-function moveWorld(x, y) {
-  document.documentElement.style.setProperty('--mx', x);
-  document.documentElement.style.setProperty('--my', y);
-}
-
-window.addEventListener('deviceorientation', event => {
-  if (event.gamma === null || event.beta === null) return;
-
-  const x = Math.max(-20, Math.min(20, event.gamma / 2));
-  const y = Math.max(-20, Math.min(20, (event.beta - 45) / 3));
-
-  moveWorld(x, y);
+document.getElementById("visitorName").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") beginExperience();
 });
 
-document.addEventListener('click', () => {
-  if (typeof DeviceOrientationEvent !== 'undefined' &&
-      typeof DeviceOrientationEvent.requestPermission === 'function') {
-    DeviceOrientationEvent.requestPermission().catch(() => {});
-  }
-}, { once: true });
-
-// SNOWFALL
-const canvas = document.getElementById('snow');
-const ctx = canvas.getContext('2d');
-
-let flakes = [];
-
-function resizeSnow() {
-  canvas.width = window.innerWidth * devicePixelRatio;
-  canvas.height = window.innerHeight * devicePixelRatio;
-  ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-
-  flakes = Array.from({length: 90}, () => ({
-    x: Math.random() * window.innerWidth,
-    y: Math.random() * window.innerHeight,
-    r: Math.random() * 3 + 1,
-    speed: Math.random() * 1.2 + .4,
-    drift: Math.random() * .7 - .35
-  }));
+/* Gentle snowfall */
+const snow = document.getElementById("snow");
+for (let i = 0; i < 32; i++) {
+  const flake = document.createElement("span");
+  flake.className = "flake";
+  flake.textContent = "❄";
+  flake.style.left = Math.random() * 100 + "%";
+  flake.style.fontSize = (7 + Math.random() * 10) + "px";
+  flake.style.animationDuration = (16 + Math.random() * 22) + "s";
+  flake.style.animationDelay = (-Math.random() * 30) + "s";
+  snow.appendChild(flake);
 }
 
-function snowAnimation() {
-  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
-  flakes.forEach(f => {
-    ctx.beginPath();
-    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255,255,255,.8)';
-    ctx.fill();
-
-    f.y += f.speed;
-    f.x += f.drift;
-
-    if (f.y > window.innerHeight) {
-      f.y = -5;
-      f.x = Math.random() * window.innerWidth;
-    }
-    if (f.x > window.innerWidth) f.x = 0;
-    if (f.x < 0) f.x = window.innerWidth;
-  });
-
-  requestAnimationFrame(snowAnimation);
-}
-
-window.addEventListener('resize', resizeSnow);
-resizeSnow();
-snowAnimation();
-
-// WISH FORM
-document.getElementById('wishForm').addEventListener('submit', e => {
+/* Wish email */
+document.getElementById("wishForm").addEventListener("submit", function(e) {
   e.preventDefault();
+  const name = document.getElementById("senderName").value.trim();
+  const email = document.getElementById("senderEmail").value.trim();
+  const message = document.getElementById("wishMessage").value.trim();
 
-  const name = document.getElementById('senderName').value.trim();
-  const email = document.getElementById('senderEmail').value.trim();
-  const message = document.getElementById('senderMessage').value.trim();
-
-  const subject = encodeURIComponent('Christmas Wish from ' + name);
+  const subject = encodeURIComponent("Christmas & New Year Wish from " + name);
   const body = encodeURIComponent(
-    'Name: ' + name + '\nEmail: ' + email +
-    '\n\nChristmas Wish:\n' + message
+    "Name: " + name + "\nEmail: " + (email || "Not provided") +
+    "\n\nWish:\n" + message
   );
-
-  window.location.href =
-    'mailto:samithmaduranga25@gmail.com?subject=' +
-    subject + '&body=' + body;
+  window.location.href = "mailto:samithmaduranga25@gmail.com?subject=" + subject + "&body=" + body;
 });
 </script>
 
